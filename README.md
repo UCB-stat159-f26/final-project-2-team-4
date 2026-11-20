@@ -31,7 +31,7 @@ Our initial research questions include:
 
 ### Expected Challenges
 
-There are many expected challenges in answering these questions.
+There are many expected challenges in answering these questions. {ADD CHALLENGES}
 
 ---
 
