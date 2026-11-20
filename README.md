@@ -1,0 +1,59 @@
+---
+title: Project 3
+authors:
+  - name: NAME 1
+    affiliation: University One
+  - name: NAME 2
+    affiliation: University Two
+  - name: NAME 3
+    affiliation: University Three
+---
+
+
+## Quasi Pre-Registration
+
+
+
+### Data and Questions
+
+We plan to use the three data sets not used in Project 2, which include **Calls for Service**, **Use of Force**, and **Crime Data (Arrests)**.
+
+Our initial research questions include:
+
+- Are there any correlations between the level of priority and the progress of the report?
+- Is there a relationship between officer initiated calls and the call type?
+- Over the years, has the relationship between race and severity of arrest (type of arrest and use of force included as variables) changed?
+- Is there a relationship between the types of force used and the types of arrests made?
+- How do the types of calls for service vary across different geographic areas?
+- Who are the people arrested multiple times by BPD between October 8 and November 5, 2026, and how do their charges compare with those of people arrested only once?
+- Is there more racial profiling occurring at night? Are there correlations between demographics and time of day that certain police interactions occur?
+
+
+### Expected Challenges
+
+There are many expected challenges in answering these questions.
+
+---
+
+## Environment and Packages
+
+insert `environment.yml` instructions
+
+
+## Reproducibility
+
+insert instructions for binder and Make
+
+---
+
+## Working Flow
+
+### Project Structure
+
+---
+
+## Outputs
+
+
+
+### Myst Website
