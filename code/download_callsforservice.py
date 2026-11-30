@@ -1,5 +1,5 @@
 # Script for downloading calls for service data from Berkeley PD
-# This specific data set is stored in ArcGIS.
+# This specific data set is stored in ArcGIS as a Feature Server.
 import csv
 import os
 import time
