@@ -31,7 +31,9 @@ Our initial research questions include:
 
 ### Expected Challenges
 
-There are many expected challenges in answering these questions. {ADD CHALLENGES}
+There are many expected challenges in answering these questions. With several of our questions, there are multiple data sets that are needed to answer the questions, and making sure that they are cleaned in such ways for clean and concise analyses. 
+
+Additionally, we may need to use linear modeling to help guide our responses, in which we would need to prove the assumptions for linear modeling.
 
 ---
 
