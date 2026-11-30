@@ -1,18 +1,17 @@
+# Final Project
+
 ---
-title: Project 3
 authors:
   - name: NAME 1
     affiliation: University One
   - name: NAME 2
     affiliation: University Two
-  - name: NAME 3
-    affiliation: University Three
+  - name: Talia Nguyen
+    affiliation: University of California, Berkeley
 ---
 
-
+---
 ## Quasi Pre-Registration
-
-
 
 ### Data and Questions
 
@@ -36,6 +35,12 @@ There are many expected challenges in answering these questions. With several of
 Additionally, we may need to use linear modeling to help guide our responses, in which we would need to prove the assumptions for linear modeling.
 
 ---
+
+## Functions
+
+WE MUST INCLUDE FOUR FUNCTIONS THAT WE IMPORT FROM A SEPARATE R/PY SCRIPT - MUST TEST AND DOCUMENT PROPERLY
+
+MAY CHOOSE TO PUT FUNCTIONS INTO PURE R/PYTHON FILES THAT YOU IMPORT SEPARATELY OR IN THE QUARTO/JUPYTER NOTEBOOKS ITSELF
 
 ## Environment and Packages
 
