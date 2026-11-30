@@ -1,14 +1,10 @@
 # Final Project
 
----
-authors:
-  - name: NAME 1
-    affiliation: University One
-  - name: NAME 2
-    affiliation: University Two
-  - name: Talia Nguyen
-    affiliation: University of California, Berkeley
----
+| Name          | Affiliation                  |
+|---------------|------------------------------|
+| NAME 1        | University One               |
+| NAME 2        | University Two               |
+| Talia Nguyen  | University of California, Berkeley |
 
 ---
 ## Quasi Pre-Registration
