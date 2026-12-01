@@ -3,7 +3,7 @@
 | Name          | Affiliation                  |
 |---------------|------------------------------|
 | NAME 1        | University One               |
-| NAME 2        | University Two               |
+| María José Abascal Miguel   | University of California, Berkeley |
 | Talia Nguyen  | University of California, Berkeley |
 
 ---
