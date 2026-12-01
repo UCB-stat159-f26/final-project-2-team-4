@@ -7,6 +7,8 @@
 | Talia Nguyen  | University of California, Berkeley |
 
 ---
+## Introduction and Motivation
+
 ## Quasi Pre-Registration
 
 ### Data and Questions
