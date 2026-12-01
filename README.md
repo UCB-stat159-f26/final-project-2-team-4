@@ -9,6 +9,9 @@
 ---
 ## Introduction and Motivation
 
+This project aims to perform analyses of questions based on data from the Berkeley Police Department (BPD). The BPD stores this data in their [Transparency Hub](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/search). We are specifically looking to perform analysis on our pre-registration questions based on the data sets for **Calls for Service**, **Use of Force** and **Arrests**. 
+
+
 ## Quasi Pre-Registration
 
 ### Data and Questions
