@@ -2,7 +2,7 @@
 
 | Name          | Affiliation                  |
 |---------------|------------------------------|
-| NAME 1        | University One               |
+| Maggie Dong        | University of California, Berkeley               |
 | María José Abascal Miguel   | University of California, Berkeley |
 | Talia Nguyen  | University of California, Berkeley |
 
