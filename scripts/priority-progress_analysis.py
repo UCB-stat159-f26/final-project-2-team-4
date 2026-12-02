@@ -8,6 +8,7 @@ import numpy as np
 from scipy.stats import linregress, t
 import statsmodels.api as sm
 from assumption_plots.assumption_plot_1 import plot_residuals_vs_fitted
+from assumption_plots.assumption_plot_2 import plot_normal_qq
 
 
 input_file = "data/calls_for_service.csv"
@@ -398,6 +399,9 @@ plt.close()
 
 
 # Run functions to graph assumptions of linear models
+
+# In progress
+# From R: plot = 1, residuals vs fitted
 X_in_progress = sm.add_constant(x_in_progress)
 
 statsmodels_in_progress = sm.OLS(
@@ -413,3 +417,38 @@ plot_residuals_vs_fitted(
     )
 )
 
+# From R: plot = 2, normal Q-Q
+plot_normal_qq(
+    statsmodels_in_progress,
+    output_file=os.path.join(
+        output_dir,
+        "priority_in_progress_normal_qq.png"
+    )
+)
+
+
+# Cold reports
+# From R: plot = 1, residuals vs fitted
+X_cold_report = sm.add_constant(x_cold_report)
+
+statsmodels_cold_report = sm.OLS(
+    y_cold_report,
+    X_cold_report
+).fit()
+
+plot_residuals_vs_fitted(
+    statsmodels_cold_report,
+    output_file=os.path.join(
+        output_dir,
+        "priority_cold_report_residuals_vs_fitted.png"
+    )
+)
+
+# From R: plot = 2, normal Q-Q
+plot_normal_qq(
+    statsmodels_cold_report,
+    output_file=os.path.join(
+        output_dir,
+        "priority_cold_report_normal_qq.png"
+    )
+)
