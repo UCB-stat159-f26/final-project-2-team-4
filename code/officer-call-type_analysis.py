@@ -1,5 +1,5 @@
-# INSERT DESCRIPTION
-
+# This script performs cleaning of data for inital EDA as well as analysis of the central question:
+# Is there a relationship between officer initiated calls and the call type?
 import os
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -67,7 +67,6 @@ officer_percentage_df = (
     })
 )
 
-# Save percentages
 officer_percentage_df.to_csv(
     os.path.join(
         output_dir,
@@ -103,7 +102,6 @@ cramers_v = (
     (chi2 / n) / min_dimension
 ) ** 0.5
 
-# Save
 results_file = os.path.join(
     output_dir,
     "officer_initiated_chi_square_results.txt"
@@ -135,3 +133,86 @@ with open(results_file, "w") as file:
             "associated (p >= 0.05).\n"
         )
 
+# Graph Percentage of Officer-Initiated Calls by Call Type
+
+officer_percentage_sorted = officer_percentage.sort_values()
+
+fig_height = max(10, len(officer_percentage_sorted) * 0.45)
+
+plt.figure(figsize=(12, 8))
+
+officer_percentage_sorted.plot(
+    kind="barh"
+)
+
+plt.title(
+    "Percentage of Calls That Were Officer Initiated by Call Type"
+)
+plt.xlabel("Percentage of Calls That Were Officer Initiated")
+plt.ylabel("Call Type")
+plt.tick_params(
+    axis="y",
+    labelsize=9
+)
+
+plt.tight_layout()
+
+percentage_chart = os.path.join(
+    output_dir,
+    "officer_initiated_percentage_by_call_type.png"
+)
+
+plt.savefig(
+    percentage_chart,
+    dpi=300,
+    bbox_inches="tight"
+)
+
+plt.close()
+
+# Graph normalized stacked chart
+
+percentage_table = pd.crosstab(
+    df["Call_Type"],
+    df["Initiated_By_Officer"],
+    normalize="index"
+) * 100
+
+if "Officer Initiated" in percentage_table.columns:
+    percentage_table = percentage_table.sort_values(
+        "Officer Initiated"
+    )
+
+fig_height = max(12, len(percentage_table) * 0.45)
+
+ax = percentage_table.plot(
+    kind="barh",
+    stacked=True,
+    figsize=(12, 10)
+)
+
+plt.title(
+    "Call Type by Source of Call"
+)
+plt.xlabel("Percentage of Calls")
+plt.ylabel("Call Type")
+plt.xlim(0, 100)
+plt.legend(
+    title="Source",
+    loc="lower right"
+)
+
+plt.tight_layout()
+
+stacked_chart = os.path.join(
+    output_dir,
+    "officer_initiated_by_call_type_100_percent_stacked.png"
+)
+
+plt.savefig(
+    stacked_chart,
+    dpi=300,
+    bbox_inches="tight"
+)
+
+plt.close()
