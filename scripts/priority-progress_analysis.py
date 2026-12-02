@@ -9,6 +9,9 @@ from scipy.stats import linregress, t
 import statsmodels.api as sm
 from assumption_plots.assumption_plot_1 import plot_residuals_vs_fitted
 from assumption_plots.assumption_plot_2 import plot_normal_qq
+from assumption_plots.assumption_plot_3 import plot_scale_location
+from assumption_plots.assumption_plot_4 import plot_residuals_vs_leverage
+
 
 
 input_file = "data/calls_for_service.csv"
@@ -278,7 +281,7 @@ plt.tight_layout()
 
 in_progress_chart = os.path.join(
     output_dir,
-    "priority_vs_in_progress_linear_model.png"
+    "priority_in_progress_linear_model.png"
 )
 
 plt.savefig(
@@ -385,7 +388,7 @@ plt.tight_layout()
 
 cold_report_chart = os.path.join(
     output_dir,
-    "priority_vs_cold_report_linear_model.png"
+    "priority_cold_report_linear_model.png"
 )
 
 plt.savefig(
@@ -427,6 +430,26 @@ plot_normal_qq(
 )
 
 
+# From R: plot = 3, scale-location
+plot_scale_location(
+    statsmodels_in_progress,
+    output_file=os.path.join(
+        output_dir,
+        "priority_in_progress_scale_location.png"
+    )
+)
+
+# From R: plot = 4, residuals vs leverage
+plot_residuals_vs_leverage(
+    statsmodels_in_progress,
+    output_file=os.path.join(
+        output_dir,
+        "priority_in_progress_residuals_vs_leverage.png"
+    )
+)
+
+
+
 # Cold reports
 # From R: plot = 1, residuals vs fitted
 X_cold_report = sm.add_constant(x_cold_report)
@@ -450,5 +473,23 @@ plot_normal_qq(
     output_file=os.path.join(
         output_dir,
         "priority_cold_report_normal_qq.png"
+    )
+)
+
+# From R: plot = 3, scale-location
+plot_scale_location(
+    statsmodels_cold_report,
+    output_file=os.path.join(
+        output_dir,
+        "priority_cold_report_scale_location.png"
+    )
+)
+
+# From R: plot = 4, residuals vs leverage
+plot_residuals_vs_leverage(
+    statsmodels_cold_report,
+    output_file=os.path.join(
+        output_dir,
+        "priority_cold_report_residuals_vs_leverage.png"
     )
 )
