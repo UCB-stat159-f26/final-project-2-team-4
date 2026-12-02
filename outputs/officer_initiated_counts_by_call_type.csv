@@ -1,0 +1,138 @@
+Call_Type,Officer Initiated,Other Source
+A4TECH,0,43
+CFS 1033A - Audible Alarm,33,22133
+CFS 1033G - GPS Bank Alarm,0,19
+CFS 1033S - Silent Alarm,0,1175
+CFS 1033T - ETS (Bank),0,1
+CFS 1042 - Welfare Check,441,16969
+CFS 1053 - Person Down,22,944
+CFS 1057 - Missing Person,28,1113
+CFS 1057AR - Missing At Risk,4,255
+CFS 1062B - Civil Standby,12,993
+CFS 1067 - Call for Help,4,826
+CFS 1070 - Prowler,1,82
+CFS 1071 - Shooting,0,53
+CFS 1079 - Bomb Threat,0,7
+CFS 1080 - Explosion,0,5
+CFS 10851 - Stolen Vehicle,77,6168
+CFS 10852 - Vehicle Damage,39,1901
+CFS 10855 - Embezzled Vehicle,3,103
+CFS 1091B - Barking Dog,1,314
+CFS 1091E - Dog Bite,66,367
+CFS 1091V - Vicious Animal,1,100
+CFS 1124 - Abandoned Vehicle,428,2878
+CFS 1148 - Transportation,1203,617
+CFS 1180 - Major Injuries,0,1
+CFS 1181 - Minor Injuries,87,3044
+CFS 1182 - Non Injury,375,1730
+CFS 1183 - Unknown Injuries,71,1153
+CFS 1194 - Pedestrian Stop,3212,21
+CFS 1194B - Bike Stop,457,1
+CFS 1196 - Suspicoius Vehicle,2362,19
+CFS 1198 - Code 1 Assist,29,282
+CFS 148 - Resisting/Obstructing,0,2
+CFS 20001 - Hit & Run Injuries,7,355
+CFS 20002 - Hit & Run Prop.,56,4481
+CFS 207 - Kidnapping,1,10
+CFS 211 - Robbery,24,996
+CFS 212 5 - Res. Robbery,0,11
+CFS 215 - Carjacking,1,69
+CFS 220 - Sexual Assault,1,13
+CFS 23103 - Reckless Vehicle,33,3008
+CFS 23109 - Exhibition of Speed,4,224
+CFS 23110 - Throw at Vehicle,0,185
+CFS 23152 - DUI,11,306
+CFS 242 - Battery,342,5401
+CFS 243 - Serious Battery,50,234
+CFS 243E1 - Domestic Violence,14,214
+CFS 244 - Caustic Chemicals,2,128
+CFS 245 - Assault w/Deadly Weapon,14,405
+CFS 246 - Shots at Dwelling,1,46
+CFS 261 - Rape,142,334
+CFS 273 5 - Domestic Violence,20,359
+CFS 288 - Sexual Molest,48,22
+CFS 314 - Indecent Exposure,7,751
+CFS 330 - Gambling,0,23
+CFS 415 - Disturbance,531,31303
+CFS 415E - Noise Disturbance,47,13765
+CFS 415F - Family Disturbance,10,4244
+CFS 417 - Brandishing Weapon,10,1055
+CFS 4390 - Prescription Fraud,0,1
+CFS 451 - Arson,12,273
+CFS 459 - Burglary,140,3433
+CFS 459A - Auto Burglary,152,6855
+CFS 470 - Forgery,1,109
+CFS 484 - Theft,737,13336
+CFS 484C - Theft In-Custody,2,29
+CFS 487 - Grand Theft,116,5998
+CFS 496 - Poss. Stolen Prop.,1,43
+CFS 5150 - Mentally Ill,61,4410
+CFS 530 5 - Identity Theft,42,1626
+CFS 537 - Defrauding Innkeeper,1,72
+CFS 594 - Vandalism,114,2294
+CFS 597 - Cruelty to Animals,2,153
+CFS 601 - Runaway,108,153
+CFS 601I - Incorrigible,1,91
+CFS 602L - Trespassing,178,8533
+CFS 647AB - Prostitution,0,9
+CFS 647F - Intoxicated in Public,11,223
+CFS 647J - Lodging in Public,0,33
+CFS 653M - Harrassing Phone Calls,19,775
+CFS A911 - Ascertain 911,1,5879
+CFS ADVICE - Advice,829,10829
+CFS AID - Aid to Citizen,1363,8212
+CFS ANIMAL - Animal Matter,30,903
+CFS BART - Bart Tunnel Incident,0,1
+CFS BMCVIO - BMC Violation,30,2991
+CFS BOMB - Bomb Tech Incident,0,2
+CFS BPVIO - BP Code Violation,21,33
+CFS CM - City Manager Report,7,6
+CFS CRTRPT - Court Order Violation,1,233
+CFS CRTVIO - Court Order Violation,23,433
+CFS DAMAGE - Property Damage,33,224
+CFS DBF - Dead Body,4,547
+CFS DEMO - Demonstration,23,16
+CFS DRUGS - Drugs Inv.,7,758
+CFS FADEST - Firearm Destruction,14,237
+CFS FALL - Fall on City Prop.,29,669
+CFS FIRE - Structure Fire,0,1
+CFS FLAG - Flag Down,5634,80
+CFS FNDPER - Found Person,2,154
+CFS FOOT - Foot Chase,7,2
+CFS FOUND - Found Property,415,2257
+CFS GUN - Person with Gun,2,346
+CFS HATE - Hate Crime,24,99
+CFS HOT - Vehicle Pursuit,1,0
+CFS ILLDMP - Illegal Dumping,5,219
+CFS INFO - Information,70,864
+CFS KNOCK - Knock & Talk,191,12
+CFS LDRPT - Loud Report,26,1214
+CFS LJ - LoJack Incident,219,25
+CFS LOST - Lost Property,15,1050
+CFS MED2 - Code 2 5150,0,3
+CFS MUTMED - Medical Mutual Aid Request,0,1
+CFS OUTAID - Outside Assist,144,1176
+CFS PCVIO - PC Violation,1241,2270
+CFS PRKVIO - Parking Violation,5980,5915
+CFS RECOVR - Recovered Stolen,260,981
+CFS REG - Registrant,1,0
+CFS REPO - Repossession,0,67
+CFS RES-ELEV - Elevator Rescue,0,2
+CFS RIOT - Riot,0,2
+CFS SEARCH - Search Warrant,165,32
+CFS SEC - Security Check,35926,515
+CFS SUBP - Subpoena,6,61
+CFS SURVE - Surveillance,40,14
+CFS SUSCIR - Susp. Circ.,711,10207
+CFS SUSPER - Susp. Person,83,7878
+CFS SUSVEH - Susp. Vehicle,61,3373
+CFS T - Traffic Stop,23533,21
+CFS TRFHAZ - Traffic Hazard,228,2933
+CFS TROL - TRO Log,0,9
+CFS TROV - Rest. Order Vio,7,616
+CFS UNK - Unknown Problem,7,317
+CFS VCVIO - Vehicle Violation,126,992
+CFS VVER - VIN Verification,5,64
+CFS W911 - Wireless 911,1,16553
+CFS WARARR - Warrant Arrest,43,180
+VREL - Vehicle Release,2,8
