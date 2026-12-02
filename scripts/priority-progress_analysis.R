@@ -58,60 +58,13 @@ model_cold_report <- lm(
 
 summary(model_cold_report)
 
-# Plot In Progress
-plot_in_progress <- ggplot(
-  in_progress,
-  aes(x = Priority, y = Percentage)
-) +
-  geom_point(size = 3) +
-  geom_smooth(
-    method = "lm",
-    se = TRUE
-  ) +
-  labs(
-    title = "Priority Level vs. Percentage of Calls In Progress",
-    x = "Priority Level",
-    y = "Percentage of Calls In Progress"
-  ) +
-  theme_minimal()
+# Check Assumptions
+plot(model_in_progress, which = 1)
+plot(model_in_progress, which = 2)
+plot(model_in_progress, which = 3)
+plot(model_in_progress, which = 4)
 
-ggsave(
-  file.path(
-    output_dir,
-    "priority_vs_in_progress_linear_model.png"
-  ),
-  plot = plot_in_progress,
-  width = 8,
-  height = 6,
-  dpi = 300
-)
-
-# Plot Cold Report
-plot_cold_report <- ggplot(
-  cold_report,
-  aes(x = Priority, y = Percentage)
-) +
-  geom_point(size = 3) +
-  geom_smooth(
-    method = "lm",
-    se = TRUE
-  ) +
-  labs(
-    title = "Priority Level vs. Percentage of Cold Reports",
-    x = "Priority Level",
-    y = "Percentage of Calls That Are Cold Reports"
-  ) +
-  theme_minimal()
-
-ggsave(
-  file.path(
-    output_dir,
-    "priority_vs_cold_report_linear_model.png"
-  ),
-  plot = plot_cold_report,
-  width = 8,
-  height = 6,
-  dpi = 300
-)
-
-
+plot(model_cold_report, which = 1)
+plot(model_cold_report, which = 2)
+plot(model_cold_report, which = 3)
+plot(model_cold_report, which = 4)
