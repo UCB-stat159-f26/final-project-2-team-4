@@ -54,7 +54,7 @@ plt.xticks(rotation=0)
 plt.legend(title="Progress")
 plt.tight_layout()
 
-chart_file = os.path.join(output_dir, "priority_vs_progress.png")
+chart_file = os.path.join(output_dir, "priority-prgress_priority_vs_progress.png")
 plt.savefig(chart_file, dpi=300)
 plt.close()
 
@@ -83,7 +83,7 @@ plt.legend(title="Progress")
 
 normalized_chart_file = os.path.join(
     output_dir,
-    "priority_vs_progress_normalized.png"
+    "priority-progress_priority_vs_progress_normalized.png"
 )
 
 plt.savefig(normalized_chart_file, dpi=300)
@@ -143,7 +143,7 @@ cold_report["Predicted"] = (
 # Save Statistics
 linear_results_file = os.path.join(
     output_dir,
-    "priority_progress_linear_model_results.txt"
+    "priority-progress_linear_model_results.txt"
 )
 
 with open(linear_results_file, "w") as file:
@@ -281,7 +281,7 @@ plt.tight_layout()
 
 in_progress_chart = os.path.join(
     output_dir,
-    "priority_in_progress_linear_model.png"
+    "priority-progress_in_progress_linear_model.png"
 )
 
 plt.savefig(
@@ -388,7 +388,7 @@ plt.tight_layout()
 
 cold_report_chart = os.path.join(
     output_dir,
-    "priority_cold_report_linear_model.png"
+    "priority-progress_cold_report_linear_model.png"
 )
 
 plt.savefig(
@@ -416,7 +416,7 @@ plot_residuals_vs_fitted(
     statsmodels_in_progress,
     output_file=os.path.join(
         output_dir,
-        "priority_in_progress_residuals_vs_fitted.png"
+        "priority-progress_in_progress_residuals_vs_fitted.png"
     )
 )
 
@@ -425,7 +425,7 @@ plot_normal_qq(
     statsmodels_in_progress,
     output_file=os.path.join(
         output_dir,
-        "priority_in_progress_normal_qq.png"
+        "priority-progress_in_progress_normal_qq.png"
     )
 )
 
@@ -435,7 +435,7 @@ plot_scale_location(
     statsmodels_in_progress,
     output_file=os.path.join(
         output_dir,
-        "priority_in_progress_scale_location.png"
+        "priority-progress_in_progress_scale_location.png"
     )
 )
 
@@ -444,7 +444,7 @@ plot_residuals_vs_leverage(
     statsmodels_in_progress,
     output_file=os.path.join(
         output_dir,
-        "priority_in_progress_residuals_vs_leverage.png"
+        "priority-progress_in_progress_residuals_vs_leverage.png"
     )
 )
 
@@ -463,7 +463,7 @@ plot_residuals_vs_fitted(
     statsmodels_cold_report,
     output_file=os.path.join(
         output_dir,
-        "priority_cold_report_residuals_vs_fitted.png"
+        "priority-progress_cold_report_residuals_vs_fitted.png"
     )
 )
 
@@ -472,7 +472,7 @@ plot_normal_qq(
     statsmodels_cold_report,
     output_file=os.path.join(
         output_dir,
-        "priority_cold_report_normal_qq.png"
+        "priority-progress_cold_report_normal_qq.png"
     )
 )
 
@@ -481,7 +481,7 @@ plot_scale_location(
     statsmodels_cold_report,
     output_file=os.path.join(
         output_dir,
-        "priority_cold_report_scale_location.png"
+        "priority-progress_cold_report_scale_location.png"
     )
 )
 
@@ -490,6 +490,6 @@ plot_residuals_vs_leverage(
     statsmodels_cold_report,
     output_file=os.path.join(
         output_dir,
-        "priority_cold_report_residuals_vs_leverage.png"
+        "priority-progress_cold_report_residuals_vs_leverage.png"
     )
 )
