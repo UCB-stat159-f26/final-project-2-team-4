@@ -46,7 +46,7 @@ source_call_type = pd.crosstab(
 source_call_type.to_csv(
     os.path.join(
         output_dir,
-        "officer_initiated_counts_by_call_type.csv"
+        "officer-call-type_counts_by_call_type.csv"
     )
 )
 
@@ -70,7 +70,7 @@ officer_percentage_df = (
 officer_percentage_df.to_csv(
     os.path.join(
         output_dir,
-        "officer_initiated_percentage_by_call_type.csv"
+        "officer-call-type_percentage_by_call_type.csv"
     ),
     index=False
 )
@@ -104,7 +104,7 @@ cramers_v = (
 
 results_file = os.path.join(
     output_dir,
-    "officer_initiated_chi_square_results.txt"
+    "officer-call-type_chi_square_results.txt"
 )
 
 with open(results_file, "w") as file:
@@ -159,7 +159,7 @@ plt.tight_layout()
 
 percentage_chart = os.path.join(
     output_dir,
-    "officer_initiated_percentage_by_call_type.png"
+    "officer-call-type_percentage_by_call_type.png"
 )
 
 plt.savefig(
@@ -212,7 +212,7 @@ plt.tight_layout()
 
 stacked_chart = os.path.join(
     output_dir,
-    "officer_initiated_by_call_type_100_percent_stacked.png"
+    "officer-call-type_by_call_type_100_percent_stacked.png"
 )
 
 plt.savefig(
