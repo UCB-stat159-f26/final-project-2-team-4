@@ -4,6 +4,8 @@
 import os
 import pandas as pd
 import matplotlib.pyplot as plt
+import statsmodels.formula.api as smf
+from scipy import stats
 
 input_file = "data/use_of_force.csv"
 output_dir = "outputs"
@@ -373,3 +375,219 @@ for race in combined_rate["Race"].dropna().unique():
     )
 
     plt.close()
+
+
+# Logistic regression: Race × Year interaction
+model_df = df.copy()
+
+model_df["Year"] = pd.to_numeric(
+    model_df["Year"],
+    errors="coerce"
+)
+
+model_df["Race"] = model_df["Race"].astype("string")
+
+model_df = model_df.dropna(
+    subset=["Arrested", "Race", "Year"]
+).copy()
+
+model_df["Race"] = model_df["Race"].astype(str)
+
+model_df["Year_Centered"] = (
+    model_df["Year"] - model_df["Year"].mean()
+)
+
+
+# Combine very small race categories
+small_races = [
+    "Bi-Racial",
+    "Indian",
+    "Native American"
+]
+
+model_df["Race_Model"] = model_df["Race"].replace(
+    small_races,
+    "Other"
+)
+
+
+# Print model sample information
+
+print("Observations used:", len(model_df))
+
+print("\nRace categories before combining:")
+print(model_df["Race"].value_counts())
+
+print("\nRace categories used in model:")
+print(model_df["Race_Model"].value_counts())
+
+
+# Full logistic regression model
+model = smf.logit(
+    "Arrested ~ C(Race_Model) * Year_Centered",
+    data=model_df
+).fit()
+
+print("\nLogistic Regression Results:")
+print(model.summary())
+
+
+
+# Extract Race × Year interaction terms
+interaction_results = model.summary2().tables[1]
+
+interaction_results = interaction_results[
+    interaction_results.index.str.contains(
+        ":Year_Centered"
+    )
+]
+
+print("\nRace × Year Interaction Terms:")
+print(interaction_results)
+
+
+# Save interaction terms as CSV
+interaction_results.to_csv(
+    os.path.join(
+        output_dir,
+        "arrest-severity_race_year_interaction_terms.csv"
+    )
+)
+
+
+# Save full logistic regression results
+logistic_results_path = os.path.join(
+    output_dir,
+    "arrest-severity_logistic_regression_results.txt"
+)
+
+with open(logistic_results_path, "w") as f:
+
+    f.write(
+        "Logistic Regression: Race × Year and Arrest\n"
+    )
+    f.write("=" * 70 + "\n\n")
+
+    f.write(
+        model.summary().as_text()
+    )
+
+    f.write("\n\n")
+    f.write(
+        "Race × Year Interaction Terms\n"
+    )
+    f.write("=" * 70 + "\n\n")
+
+    f.write(
+        interaction_results.to_string()
+    )
+
+
+# Reduced model without Race × Year interaction
+reduced_model = smf.logit(
+    "Arrested ~ C(Race_Model) + Year_Centered",
+    data=model_df
+).fit()
+
+
+# Full model with Race × Year interaction
+full_model = smf.logit(
+    "Arrested ~ C(Race_Model) * Year_Centered",
+    data=model_df
+).fit()
+
+
+# Likelihood-ratio test
+lr_stat = (
+    2 * (full_model.llf - reduced_model.llf)
+)
+
+df_diff = (
+    full_model.df_model - reduced_model.df_model
+)
+
+p_value = stats.chi2.sf(
+    lr_stat,
+    df_diff
+)
+
+
+
+
+# Save overall Race × Year interaction test
+overall_test_path = os.path.join(
+    output_dir,
+    "arrest-severity_race_year_interaction_test.txt"
+)
+
+with open(overall_test_path, "w") as f:
+
+    f.write(
+        "Overall Race × Year Interaction Test\n"
+    )
+    f.write("=" * 70 + "\n\n")
+
+    f.write(
+        f"Likelihood-ratio statistic: {lr_stat:.3f}\n"
+    )
+
+    f.write(
+        f"Degrees of freedom: {df_diff:.0f}\n"
+    )
+
+    f.write(
+        f"p-value: {p_value:.6f}\n"
+    )
+
+
+# Save model comparison results
+model_comparison_path = os.path.join(
+    output_dir,
+    "arrest-severity_model_comparison.txt"
+)
+
+with open(model_comparison_path, "w") as f:
+
+    f.write(
+        "Comparison of Reduced and Full Logistic Regression Models\n"
+    )
+    f.write("=" * 70 + "\n\n")
+
+    f.write("Reduced Model:\n")
+    f.write(
+        "Arrested ~ C(Race_Model) + Year_Centered\n\n"
+    )
+
+    f.write(
+        f"Log-Likelihood: {reduced_model.llf:.4f}\n"
+    )
+
+    f.write(
+        f"Degrees of freedom: {reduced_model.df_model:.0f}\n\n"
+    )
+
+    f.write("Full Model:\n")
+    f.write(
+        "Arrested ~ C(Race_Model) * Year_Centered\n\n"
+    )
+
+    f.write(
+        f"Log-Likelihood: {full_model.llf:.4f}\n"
+    )
+
+    f.write(
+        f"Degrees of freedom: {full_model.df_model:.0f}\n\n"
+    )
+
+    f.write("Likelihood-Ratio Test:\n")
+    f.write(
+        f"LR statistic: {lr_stat:.4f}\n"
+    )
+
+    f.write(
+        f"Degrees of freedom difference: {df_diff:.0f}\n"
+    )
+
+    f.write(
+        f"p-value: {p_value:.6f}\n"
+    )
