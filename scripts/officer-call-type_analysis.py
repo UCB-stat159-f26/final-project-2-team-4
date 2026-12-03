@@ -139,7 +139,7 @@ officer_percentage_sorted = officer_percentage.sort_values()
 
 fig_height = max(10, len(officer_percentage_sorted) * 0.45)
 
-plt.figure(figsize=(12, 8))
+plt.figure(figsize=(12, fig_height))
 
 officer_percentage_sorted.plot(
     kind="barh"
@@ -188,7 +188,7 @@ fig_height = max(12, len(percentage_table) * 0.45)
 ax = percentage_table.plot(
     kind="barh",
     stacked=True,
-    figsize=(12, 10)
+    figsize=(12, fig_height)
 )
 
 plt.title(
@@ -197,6 +197,12 @@ plt.title(
 plt.xlabel("Percentage of Calls")
 plt.ylabel("Call Type")
 plt.xlim(0, 100)
+
+plt.tick_params(
+    axis="y",
+    labelsize=8
+)
+
 plt.legend(
     title="Source",
     loc="lower right"
