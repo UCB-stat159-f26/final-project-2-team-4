@@ -1,0 +1,6 @@
+Overall Race × Year Interaction Test
+======================================================================
+
+Likelihood-ratio statistic: 0.968
+Degrees of freedom: 4
+p-value: 0.914638
