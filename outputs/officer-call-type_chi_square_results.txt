@@ -1,0 +1,11 @@
+Relationship Between Officer-Initiated Calls and Call Type
+============================================================
+
+Number of observations: 361822
+Chi-square statistic: 289613.9321
+Degrees of freedom: 136
+P-value: 0.000000
+Cramer's V: 0.8947
+
+Interpretation:
+There is a statistically significant association between call type and whether the call was officer initiated (p < 0.05).

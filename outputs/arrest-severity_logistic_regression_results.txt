@@ -1,0 +1,35 @@
+Logistic Regression: Race × Year and Arrest
+======================================================================
+
+                           Logit Regression Results                           
+==============================================================================
+Dep. Variable:               Arrested   No. Observations:                 9814
+Model:                          Logit   Df Residuals:                     9804
+Method:                           MLE   Df Model:                            9
+Date:                Thu, 03 Dec 2026   Pseudo R-squ.:                 0.01151
+Time:                        15:03:23   Log-Likelihood:                -6289.5
+converged:                       True   LL-Null:                       -6362.7
+Covariance Type:            nonrobust   LLR p-value:                 4.650e-27
+===========================================================================================================
+                                              coef    std err          z      P>|z|      [0.025      0.975]
+-----------------------------------------------------------------------------------------------------------
+Intercept                                   0.4841      0.113      4.295      0.000       0.263       0.705
+C(Race_Model)[T.Black]                      0.3284      0.117      2.803      0.005       0.099       0.558
+C(Race_Model)[T.Hispanic]                   0.1367      0.125      1.092      0.275      -0.109       0.382
+C(Race_Model)[T.Other]                      0.2947      0.140      2.110      0.035       0.021       0.568
+C(Race_Model)[T.White]                     -0.2113      0.119     -1.772      0.076      -0.445       0.022
+Year_Centered                              -0.0079      0.054     -0.146      0.884      -0.113       0.098
+C(Race_Model)[T.Black]:Year_Centered       -0.0505      0.057     -0.883      0.377      -0.162       0.062
+C(Race_Model)[T.Hispanic]:Year_Centered    -0.0576      0.061     -0.940      0.347      -0.178       0.063
+C(Race_Model)[T.Other]:Year_Centered       -0.0551      0.071     -0.775      0.439      -0.194       0.084
+C(Race_Model)[T.White]:Year_Centered       -0.0535      0.058     -0.921      0.357      -0.167       0.060
+===========================================================================================================
+
+Race × Year Interaction Terms
+======================================================================
+
+                                            Coef.  Std.Err.         z     P>|z|    [0.025    0.975]
+C(Race_Model)[T.Black]:Year_Centered    -0.050457  0.057126 -0.883269  0.377091 -0.162421  0.061507
+C(Race_Model)[T.Hispanic]:Year_Centered -0.057643  0.061314 -0.940117  0.347157 -0.177816  0.062531
+C(Race_Model)[T.Other]:Year_Centered    -0.055075  0.071093 -0.774690  0.438523 -0.194416  0.084265
+C(Race_Model)[T.White]:Year_Centered    -0.053456  0.058063 -0.920653  0.357232 -0.167258  0.060346

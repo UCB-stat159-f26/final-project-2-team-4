@@ -1,0 +1,19 @@
+Comparison of Reduced and Full Logistic Regression Models
+======================================================================
+
+Reduced Model:
+Arrested ~ C(Race_Model) + Year_Centered
+
+Log-Likelihood: -6289.9528
+Degrees of freedom: 5
+
+Full Model:
+Arrested ~ C(Race_Model) * Year_Centered
+
+Log-Likelihood: -6289.4689
+Degrees of freedom: 9
+
+Likelihood-Ratio Test:
+LR statistic: 0.9678
+Degrees of freedom difference: 4
+p-value: 0.914638
