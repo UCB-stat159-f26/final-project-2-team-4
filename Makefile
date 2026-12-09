@@ -9,11 +9,9 @@
 
 # TODO: update with the final environment file name
 ENV_FILE = WHATEVERTHENAMEIS.yml
-CODE_DIR = code
-HELPER_DIR = $(CODE_DIR)/helper_code
+CODE_DIR = scripts
 OUT_DIR = outputs
 
-# TODO: update with the final notebook names
 MAIN_NB = $(CODE_DIR)/main_analysis.ipynb
 
 # Execute a notebook and save the results in the same file
@@ -33,10 +31,10 @@ env:
 analysis: multiple-arrests race-profiling member1-analysis member2-analysis
 
 # Maria Jose
-multiple-arrests: $(CODE_DIR)/multiple-arrests_analysis.ipynb $(HELPER_DIR)/multiple_arrests.py
+multiple-arrests: $(CODE_DIR)/multiple-arrests_analysis.ipynb $(CODE_DIR)/arrest_charges/charges.py
 	$(RUN_NB) $<
 
-race-profiling: $(CODE_DIR)/race-profiling_analysis.ipynb $(HELPER_DIR)/race_profiling.py
+race-profiling: $(CODE_DIR)/race-profiling_analysis.ipynb $(CODE_DIR)/daylight.py
 	$(RUN_NB) $<
 
 # TODO (member 1): replace with your notebook and helper .py file
@@ -57,7 +55,7 @@ pdf: main
 
 # ---- Tests ----
 test:
-	cd $(CODE_DIR) && python -m pytest tests/
+	PYTHONPATH=$(CODE_DIR) python -m pytest tests/
 
 # ---- Clean ----
 clean:
