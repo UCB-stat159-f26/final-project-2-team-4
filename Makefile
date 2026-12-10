@@ -37,8 +37,21 @@ multiple-arrests: $(CODE_DIR)/multiple-arrests_analysis.ipynb $(CODE_DIR)/arrest
 race-profiling: $(CODE_DIR)/race-profiling_analysis.ipynb $(CODE_DIR)/daylight.py
 	$(RUN_NB) $<
 
-# TODO (member 1): replace with your notebook and helper .py file
-member1-analysis: $(CODE_DIR)/MEMBER1_analysis.ipynb
+# Talia Nguyen: 
+priority-progress: $(CODE_DIR)/priority-progress_analysis.ipynb \
+    $(CODE_DIR)/assumption_plots/assumption_plot_1.py \
+    $(CODE_DIR)/assumption_plots/assumption_plot_2.py \
+    $(CODE_DIR)/assumption_plots/assumption_plot_3.py \
+    $(CODE_DIR)/assumption_plots/assumption_plot_4.py \
+    $(CODE_DIR)/priority-progress_EDA.py
+	$(RUN_NB) $<
+
+officer-call-type: $(CODE_DIR)/officer-call-type_analysis.ipynb \
+    $(CODE_DIR)/officer-call-type_EDA.py
+	$(RUN_NB) $<
+
+arrest-severity: $(CODE_DIR)/arrest-severity_analysis.ipynb \
+    $(CODE_DIR)/arrest-severity_EDA.py
 	$(RUN_NB) $<
 
 # TODO (member 2): replace with your notebook and helper .py file
