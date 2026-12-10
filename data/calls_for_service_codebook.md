@@ -1,0 +1,18 @@
+# Calls for Service Codebook
+
+| # | Variable | Full Name | Description | Data Type | Missing Values | Details |
+|---|----------|-----------|-------------|-----------|----------------|---------|
+|1|`Incident_Number`|Incident Number|Unique identifier assigned to each call for service.|String|Blank/NA|Identifies the individual call-for-service record. Values are formatted similarly to `2026-00053109`.|
+|2|`CreateDatetime`|Create Datetime|Date and time when the call for service was created.|Datetime/Numeric|Blank/NA|Raw values are in scientific notation, such as `1.8E+12`.|
+|3|`Call_Type`|Call Type|Describes the type or nature of the call for service.|Categorical/String|Blank/NA|Examples include `CFS 1042 - Welfare Check`, `CFS 5150 - Mentally Ill`, `CFS 415 - Disturbance`, `CFS T - Traffic Stop`, and `CFS 242 - Battery`.|
+|4|`Source`|Source|Describes how the call for service was initiated or received.|Categorical/String|Blank/NA|Common values include `911 Call`, `Telephone`, and `Officer Initiated`. This variable can be used to identify whether a call was initiated by an officer.|
+|5|`Progress`|Progress|Indicates the status of the call for service.|Categorical/String|Blank/NA|Examples include `In Progress` and `Cold Report`.|
+|6|`Priority`|Priority|Indicates the priority level assigned to the call for service.|Ordinal/Categorical|Blank/NA|Values generally include `Level 0` through `Level 4` but also include `Level 5`, `Level 6`, and `Level 9`. Priority 1 (Immediate dispatch), Priority 2 (Target within 20 minutes), Priority 3 (Target within 60 minutes): Non-urgent or delayed reports where time has passed since the incident, such as past burglaries, thefts, or vandalism, Priorities 4–9 (Lower urgency / target around 90 minutes)|
+|7|`Dispositions`|Dispositions|Records the disposition or outcome associated with the call.|String/Multivalued Categorical|Blank/NA|A call can have multiple dispositions separated by commas. Examples include `Mental Health, MDT Narrative Only` and `RIPA, MDT Narrative Only`.|
+|8|`Block_Address`|Block Address|Street address or intersection associated with the call for service.|String|Blank/NA|Contains block-level addresses or intersections associated with the location of the call.|
+|9|`City`|City|City associated with the location of the call.|Categorical/String|Blank/NA|Most records contain `BERKELEY`, although some calls may be associated with locations outside Berkeley.|
+|10|`ZIP_Code`|ZIP Code|ZIP code associated with the location of the call.|Categorical/String|Blank/NA|Examples include `94702`, `94703`, `94704`, `94705`, `94707`, `94708`, `94709`, and `94710`. ZIP codes should be treated as categorical rather than continuous numerical values.|
+|11|`NonBerkeley_Address`|Non-Berkeley Address|Records an address or location outside Berkeley when applicable.|String|Blank/NA|May contain locations in nearby cities like Oakland or Albany.|
+|12|`ObjectId`|Object ID|Numerical identifier assigned to the dataset record.|Integer/Identifier|Blank/NA|Used to identify records within the dataset. It should not be interpreted as a substantive numerical measurement.|
+|13|`Officer_Initiated`|Officer Initiated|Indicates whether the call for service was initiated by an officer.|Binary|N/A after derivation|Derived from `Source`. Coded as `1` when `Source` is `Officer Initiated` and `0` for other non-missing sources.|
+|14|`Initiated_By_Officer`|Initiated by Officer|Categorical version of the officer-initiation indicator.|Categorical|N/A after derivation|Derived from `Source` and coded as `Officer Initiated` or `Other Source`. Used to compare call types based on how the call was initiated.|
