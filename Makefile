@@ -7,8 +7,7 @@
 #   make clean  remove generated outputs (PDF)
 #
 
-# TODO: update with the final environment file name
-ENV_FILE = WHATEVERTHENAMEIS.yml
+ENV_FILE = environment.yml
 CODE_DIR = scripts
 OUT_DIR = outputs
 

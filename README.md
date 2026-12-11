@@ -39,18 +39,59 @@ Additionally, we may need to use linear modeling to help guide our responses, in
 
 ## Functions
 
-WE MUST INCLUDE FOUR FUNCTIONS THAT WE IMPORT FROM A SEPARATE R/PY SCRIPT - MUST TEST AND DOCUMENT PROPERLY
+The project includes reusable Python functions stored in separate scripts within the `scripts/` directory, mainly in the `arrest_charges/` and `assumption_plots/` directories within. These functions are used throughout the project's analyses to handle tasks such as data cleaning, transformation, statistical analysis, and visualization. 
 
-MAY CHOOSE TO PUT FUNCTIONS INTO PURE R/PYTHON FILES THAT YOU IMPORT SEPARATELY OR IN THE QUARTO/JUPYTER NOTEBOOKS ITSELF
+The functions and their locations:
 
-## Environment and Packages
+- `assumption_plot_1.py`: located in `scripts/assumption_plots/`
+- `assumption_plot_2.py`: located in `scripts/assumption_plots/` 
+- `assumption_plot_3.py`: located in `scripts/assumption_plots/` 
+- `assumption_plot_4.py`: located in `scripts/assumption_plots/`
+- `charges.py`: located in `scripts/arrest_charges`
+- `daylight.py`: located in `scripts/`
 
-insert `environment.yml` instructions
-
+The tests associated with these functions are located in the `tests/` directory.
 
 ## Reproducibility
 
-insert instructions for binder and Make
+### Environment
+
+This project uses a Conda environment to manage its Python dependencies, ensuring that the analyses can be reproduced consistently. The environment congifuation is provided in `environment.yml`, and it includes the packages required to run the notebooks, analyses, and tests.
+
+To create or update the environment locally, run:
+
+    make env
+
+
+### Binder
+
+This project can be run interactively using **Binder**, which provides a temporary cloud-based environment with the project's dependencies already installed. Click the Binder badge below to launch the project and explore the notebooks without needing to install the environment locally.
+
+[![Launch Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/UCB-stat159-f26/final-project-2-team-4/HEAD)
+
+
+### Makefile
+
+The following make commands can be used to set up the environment, run the project, test the code, and clean generated files.
+
+
+*Create or update the Conda environment:*
+
+    make env
+
+*Run all notebooks and build the final PDF:*
+
+    make all
+
+*Run the tests for the project functions:*
+
+    make test
+
+*Remove generated output files, including the final PDF:*
+
+    make clean
+
+
 
 ---
 
