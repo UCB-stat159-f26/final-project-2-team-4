@@ -25,7 +25,7 @@ Our initial research questions include:
 - Over the years, has the relationship between race and severity of arrest (type of arrest and use of force included as variables) changed?
 - Is there a relationship between the types of force used and the types of arrests made?
 - How do the types of calls for service vary across different geographic areas?
-- Who are the people arrested multiple times by BPD between October 8 and November 5, 2026, and how do their charges compare with those of people arrested only once?
+- Who are the people arrested multiple times by BPD between October 8 and November 5, 2026, and how do their charges compare with those of people arrested only once? Note: the arrests data only covers October 31 – November 25, 2026, so the multiple arrests analysis uses that period instead.
 - Is there more racial profiling occurring at night? Are there correlations between demographics and time of day that certain police interactions occur?
 
 
