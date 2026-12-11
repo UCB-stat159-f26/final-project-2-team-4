@@ -103,39 +103,73 @@ The project uses a reproducible workflow, beginning with downloading the Berkele
 ### Project Structure
 
 final-project-2-team-4/
+
 ├── data/
+
 │   ├── arrests_codebook.md 
+
 │   ├── arrests.csv
+
 │   ├── calls_for_service_codebook.md
+
 │   ├── calls_for_service.csv
+
 │   ├── use_of_force_codebook.md
+
 │   └── use_of_force.csv
+
 │
+
 ├── scripts/
+
 │   ├── arrest_charges/
+
 │   ├── assumption_plots/
+
 │   ├── helper_code/ 
+
 │   ├── arrest-severity_analysis.ipynb
+
 │   ├── arrest-severity_EDA.py
+
 │   ├── daylight.py
+
 │   ├── main_analysis.ipynb
+
 │   ├── multiple-arrests_analysis.ipynb
+
 │   ├── officer-call-type_analysis.ipynb
+
 │   ├── officer-call-type_EDA.py
+
 │   └── ...
+
 │
+
 ├── outputs/
+
 │   └── generated figures, tables, and analysis results
+
 │
+
 ├── tests/
+
 │   └── automated tests for project functions
+
 │
+
 ├── contributions.md
+
 ├── environment.yml
+
 ├── instructions.md
+
 ├── LICENSE
+
 ├── Makefile
+
 └── README.md 
+
 
 The `data/` directory contains the datasets used for the project's analyses, with data downloaded via `scripts/helper_code/`. The `scripts/` directory contains the main analysis notebooks, exploratory data analysis scripts, and supporting scripts for statistical diagnostics, as well as scripts for functions. The `assumption_plots/` and `arrest_charges/` subdirectories, as well as `daylight.py`, contains scripts used to evaluate regression assumptions.
 
