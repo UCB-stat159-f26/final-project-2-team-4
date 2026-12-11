@@ -32,3 +32,6 @@ Thumbs.db
 # Temporary files
 *.tmp
 *.log
+
+# MyST build outputs
+_build

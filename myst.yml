@@ -1,0 +1,33 @@
+# See docs at: https://mystmd.org/guide/frontmatter
+version: 1
+
+project:
+  id: aa610335-1c76-4a06-9188-07e649f73375
+  # title: Project 3
+  # description: Analyzing various questions based on data from the Berkeley Police Department
+  # keywords: []
+  # authors:  María José Abascal Miguel, Talia Nguyen, Maggie Dong
+  github: https://github.com/UCB-stat159-f26/final-project-2-team-4
+
+  toc:
+    - file: README.md
+
+    - title: Data
+      children:
+        - file: data/arrests_codebook.md
+        - file: data/calls_for_service_codebook.md
+        - file: data/use_of_force_codebook.md
+
+    - title: Analysis
+      children:
+        - file: scripts/main_analysis.ipynb
+        - file: scripts/multiple-arrests_analysis.ipynb
+        - file: scripts/race-profiling_analysis.ipynb
+        - file: scripts/arrest-severity_analysis.ipynb
+        - file: scripts/multiple-arrests_analysis.ipynb
+        - file: scripts/officer-call-type_analysis.ipynb
+
+    - file: contributions.md
+
+site:
+  template: https://github.com/jupyter-book/myst-theme/releases/download/myst-to-react%401.4.1/book-theme.zip
