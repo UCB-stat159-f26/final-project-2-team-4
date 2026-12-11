@@ -1,3 +1,7 @@
+"""
+Create a normal qq plot diagnostic plot for an OLS model.
+"""
+
 import matplotlib.pyplot as plt
 from scipy import stats
 

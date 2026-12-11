@@ -1,3 +1,7 @@
+"""
+Create a residuals vs fitted diagnostic plot for an OLS model.
+"""
+
 import matplotlib.pyplot as plt
 from statsmodels.nonparametric.smoothers_lowess import lowess
 
