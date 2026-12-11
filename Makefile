@@ -17,7 +17,7 @@ MAIN_NB = $(CODE_DIR)/main_analysis.ipynb
 RUN_NB = jupyter nbconvert --to notebook --execute --inplace
 
 .PHONY: all env test clean analysis main pdf \
-	multiple-arrests race-profiling member1-analysis member2-analysis
+	multiple-arrests race-profiling priority-progress officer-call-type arrest-severity member2-analysis
 
 # all goes first so it is the default target
 all: analysis main pdf
@@ -27,7 +27,7 @@ env:
 	conda env create -f $(ENV_FILE) || conda env update -f $(ENV_FILE) --prune
 
 # ---- Analysis notebooks (they run before the main analysis) ----
-analysis: multiple-arrests race-profiling member1-analysis member2-analysis
+analysis: multiple-arrests race-profiling priority-progress officer-call-type arrest-severity member2-analysis
 
 # Maria Jose
 multiple-arrests: $(CODE_DIR)/multiple-arrests_analysis.ipynb $(CODE_DIR)/arrest_charges/charges.py
@@ -43,15 +43,18 @@ priority-progress: $(CODE_DIR)/priority-progress_analysis.ipynb \
     $(CODE_DIR)/assumption_plots/assumption_plot_3.py \
     $(CODE_DIR)/assumption_plots/assumption_plot_4.py \
     $(CODE_DIR)/priority-progress_EDA.py
-	$(RUN_NB) $<
+	python $(CODE_DIR)/priority-progress_EDA.py
+	$(RUN_NB) $(CODE_DIR)/priority-progress_analysis.ipynb
 
 officer-call-type: $(CODE_DIR)/officer-call-type_analysis.ipynb \
     $(CODE_DIR)/officer-call-type_EDA.py
-	$(RUN_NB) $<
+	python $(CODE_DIR)/officer-call-type_EDA.py
+	$(RUN_NB) $(CODE_DIR)/officer-call-type_analysis.ipynb
 
 arrest-severity: $(CODE_DIR)/arrest-severity_analysis.ipynb \
     $(CODE_DIR)/arrest-severity_EDA.py
-	$(RUN_NB) $<
+	python $(CODE_DIR)/arrest-severity_EDA.py
+	$(RUN_NB) $(CODE_DIR)/arrest-severity_analysis.ipynb
 
 # TODO (member 2): replace with your notebook and helper .py file
 member2-analysis: $(CODE_DIR)/MEMBER2_analysis.ipynb
