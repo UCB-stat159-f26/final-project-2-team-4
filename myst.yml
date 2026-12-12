@@ -23,6 +23,8 @@ project:
         - file: scripts/arrest-severity_analysis.ipynb
         - file: scripts/priority-progress_analysis.ipynb
         - file: scripts/officer-call-type_analysis.ipynb
+        - file: scripts/force-and-arrest-types_analysis.ipynb
+        - file: scripts/calls-and-geography_analysis.ipynb
 
     - title: Appendix
       children:
