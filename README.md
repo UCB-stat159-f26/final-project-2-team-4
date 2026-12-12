@@ -16,7 +16,7 @@ This project aims to perform analyses of questions based on data from the Berkel
 
 ### Data and Questions
 
-We plan to use the three data sets not used in Project 2, which include **Calls for Service**, **Use of Force**, and **Crime Data (Arrests)**. Data dictionaries for each of these datasets are located in the `data/` directory.
+We plan to use the three data sets not used in Project 2, which include **Calls for Service**, **Use of Force**, and **Crime Data (Arrests)**. Data dictionaries for each of these datasets are located in the `data/` directory. The data can be downloaded from scripts in `scripts/helper_code/`.
 
 Our initial research questions include:
 
@@ -185,8 +185,7 @@ Remove generated output files, including the final PDF:
 
 ## Working Flow
 
-The project uses a reproducible workflow, beginning with downloading the Berkeley Police Department datasets. Then, it goes through data cleaning, exploratory analysis, statistical modeling, visualization, testing, and documentation.
-
+The project uses a reproducible workflow, beginning with downloading the Berkeley Police Department datasets. Then, it goes through data cleaning, exploratory analysis, statistical modeling, visualization, testing, and documentation. An `ai-documentation.txt` is included as a part of documenting our workflow.
 
 ### Project Structure
 
@@ -222,6 +221,7 @@ The project uses a reproducible workflow, beginning with downloading the Berkele
     │   └── automated tests for project functions
     │
     ├── .gitignore
+    ├── ai-documentation.txt
     ├── contributions.md
     ├── environment.yml
     ├── instructions.md
