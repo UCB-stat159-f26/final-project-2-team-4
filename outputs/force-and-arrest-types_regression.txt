@@ -1,0 +1,13 @@
+Logistic regression with incident-clustered standard errors
+Subject-incident observations: 2,451
+Unique incidents: 1,954
+Converged: True
+McFadden pseudo-R²: 0.01817
+
+                         Coefficient  Odds Ratio  CI Lower  CI Upper     P-value
+Intercept                   0.207059     1.23006   1.07667   1.40529  0.00231083
+C(Max_Force_Level)[T.2]     0.591948     1.80751   1.44324   2.26372 2.53557e-07
+C(Max_Force_Level)[T.3]     0.790083     2.20358   1.52967   3.17439 2.21356e-05
+
+Joint Wald chi-square (2 df): 36.8447
+P-value: 9.98e-09

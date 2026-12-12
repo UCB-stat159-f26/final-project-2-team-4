@@ -49,6 +49,7 @@ The functions and their locations:
 - `assumption_plot_4.py`: located in `scripts/assumption_plots/`
 - `charges.py`: located in `scripts/arrest_charges`
 - `daylight.py`: located in `scripts/`
+- `row_percentages`: located in `scripts/analysis_utils/percentages.py`. 
 
 The tests associated with these functions are located in the `tests/` directory.
 
@@ -176,12 +177,15 @@ The project uses a reproducible workflow, beginning with downloading the Berkele
     │   └── use_of_force.csv
     │
     ├── scripts/
+    │   ├── analysis_utils/
     │   ├── arrest_charges/
     │   ├── assumption_plots/
     │   ├── helper_code/ 
     │   ├── arrest-severity_analysis.ipynb
     │   ├── arrest-severity_EDA.py
+    │   ├── calls-and-geography_analysis.ipynb
     │   ├── daylight.py
+    │   ├── force-and-arrest-types_analysis.ipynb
     │   ├── main_analysis.ipynb
     │   ├── multiple-arrests_analysis.ipynb
     │   ├── officer-call-type_analysis.ipynb

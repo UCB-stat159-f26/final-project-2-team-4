@@ -23,6 +23,14 @@
 - Website: contributed to deploying the MyST site 
 - `README.md`: added documentation describing project workflow, project structure, reproducibility, and project background
 
+### Maggie Dong
+
+- Research question 1 (use of force and arrest status). I wrote scripts/force-and-arrest-types_analysis.ipynb to compare arrest shares by maximum force level and by the ten most common force types. I checked whether the Use of Force and Arrests files could be linked, cleaned the force records, and grouped them by subject and incident. I fit a logistic regression with incident-clustered standard errors and summarized the arrest categories separately.
+- Research question 2 (calls for service by ZIP code). I wrote scripts/calls-and-geography_analysis.ipynb to compare the mix of recorded call types across Berkeley ZIP codes. I checked how many calls were available in each ZIP, calculated the percentage in each call category, and created a heatmap and summary tables.
+- Reusable code. I used the shared row_percentages function in scripts/analysis_utils/percentages.py in both notebooks to calculate percentages within each force category or ZIP code.
+- Makefile. I added targets for both notebooks and verified that they ran from DataHub and regenerated their outputs.
+- Main report and website. I added the research questions, assumptions, figures, and findings for both analyses to scripts/main_analysis.ipynb. I added both notebooks to the MyST sidebar and checked that they were included in the site build.
+- Codebook. I prepared data/use_of_force_codebook.md, including how to interpret the incident and subject identifiers, force levels and types, and arrest status.
 
 ## Reflections
 
@@ -58,3 +66,15 @@ From the analyses:
 In terms of other aspects of the project, learning how to create a binder link and badge was pretty cool to see, especially with how it takes you to the working repository. Additionally, creating the MyST website took a bit of trouble shooting, especially to have a working public link. However, it was very cool to see how this program takes notebooks and compiles them into a website.
 
 Thanks for a great semester!
+
+### Maggie Dong
+
+The biggest thing I learned was to look at what the data can actually answer before settling on a question. I originally wanted to see whether certain types of force were associated with specific types of arrests. Early on, I found that the Use of Force and Arrests files had no exact matches on their incident identifiers, and there were only 12 unique use-of-force incidents in the period the files shared. The Use of Force file already recorded whether each subject was arrested, which gave me a way to ask a related question using one dataset.
+
+I also had to think about what each row represented. At first it was easy to read a force record as one encounter, but the same subject could show up multiple times in one incident. I used the highest force level for each subject and incident when comparing severity. For the force-type analysis, I counted each subject once per type within an incident, since more than one type of force could have been used. Working through those choices helped me see how much the denominator matters when reporting something as simple as an arrest percentage.
+
+For the calls-for-service analysis, I was worried that most of the records would fall in a single ZIP code and there wouldn’t be much to compare. The counts showed that nine ZIP codes had thousands of calls each. A few others had much smaller counts, which made some percentages look striking even though they represented very few calls. That was a good reminder to look at the counts alongside the percentages before deciding what to highlight.
+
+I also got more comfortable with how the notebooks, Makefile, and website fit together. I was surprised to see Git flag several notebooks as modified after make all, even though I hadn’t edited their code. I learned that rerunning notebooks in place updates their saved outputs, and that keeping figures in outputs/ lets the main report display them without repeating the analysis. Next time, I’d check record linkage and group sizes earlier and test how each notebook fits into the shared build as I go.
+
+Thank you for a great semester!

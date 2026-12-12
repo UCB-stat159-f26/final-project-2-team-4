@@ -17,7 +17,8 @@ MAIN_NB = $(CODE_DIR)/main_analysis.ipynb
 RUN_NB = jupyter nbconvert --to notebook --execute --inplace
 
 .PHONY: all env test clean analysis main pdf \
-	multiple-arrests race-profiling priority-progress officer-call-type arrest-severity member2-analysis
+	multiple-arrests race-profiling priority-progress officer-call-type \
+	arrest-severity force-and-arrest-types calls-and-geography
 
 # all goes first so it is the default target
 all: analysis main pdf
@@ -27,7 +28,8 @@ env:
 	conda env create -f $(ENV_FILE) || conda env update -f $(ENV_FILE) --prune
 
 # ---- Analysis notebooks (they run before the main analysis) ----
-analysis: multiple-arrests race-profiling priority-progress officer-call-type arrest-severity member2-analysis
+analysis: multiple-arrests race-profiling priority-progress officer-call-type \
+	arrest-severity force-and-arrest-types calls-and-geography
 
 # Maria Jose
 multiple-arrests: $(CODE_DIR)/multiple-arrests_analysis.ipynb $(CODE_DIR)/arrest_charges/charges.py
@@ -56,15 +58,19 @@ arrest-severity: $(CODE_DIR)/arrest-severity_analysis.ipynb \
 	python $(CODE_DIR)/arrest-severity_EDA.py
 	$(RUN_NB) $(CODE_DIR)/arrest-severity_analysis.ipynb
 
-# TODO (member 2): replace with your notebook and helper .py file
-member2-analysis: $(CODE_DIR)/MEMBER2_analysis.ipynb
+# Maggie Dong:
+force-and-arrest-types: $(CODE_DIR)/force-and-arrest-types_analysis.ipynb \
+    $(CODE_DIR)/analysis_utils/percentages.py
+	$(RUN_NB) $<
+
+calls-and-geography: $(CODE_DIR)/calls-and-geography_analysis.ipynb \
+    $(CODE_DIR)/analysis_utils/percentages.py
 	$(RUN_NB) $<
 
 # ---- Main analysis  ----
 main: analysis
 	$(RUN_NB) $(MAIN_NB)
 
-# TODO: confirm how the PDF will be built (nbconvert needs LaTeX installed)
 pdf: main
 	jupyter nbconvert --to pdf --output-dir $(OUT_DIR) $(MAIN_NB)
 
