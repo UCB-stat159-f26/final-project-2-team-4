@@ -92,6 +92,26 @@ Functions used in `priority-progress_EDA.py` for the analyses in `priority-progr
 
 All plots from the functions can optionally be saved to a specified output file and the generated Matplotlib figure is returned.
 
+These can be called via the following example:
+
+    from assumption_plots.assumption_plot_1 import plot_residuals_vs_fitted
+    from assumption_plots.assumption_plot_2 import plot_normal_qq
+    from assumption_plots.assumption_plot_3 import plot_scale_location
+    from assumption_plots.assumption_plot_4 import plot_residuals_vs_leverage
+
+    # 1. Residuals vs. Fitted
+    fig1 = plot_residuals_vs_fitted(model)
+
+    # 2. Normal Q-Q
+    fig2 = plot_normal_qq(model)
+
+    # 3. Scale-Location
+    fig3 = plot_scale_location(model)
+
+    # 4. Residuals vs. Leverage
+    fig4 = plot_residuals_vs_leverage(model)
+    
+
 Tests for these functions are in `tests/assumption_plot_1.py`, `tests/assumption_plot_2.py`, `tests/assumption_plot_3.py`, and `tests/assumption_plot_4.py`. All tests can be run from the repository root with `make test`, or directly with:
 
     PYTHONPATH=scripts python -m pytest tests/
