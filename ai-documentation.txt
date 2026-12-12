@@ -1,0 +1,135 @@
+Uses of AI from ChatGPT include the following:
+
+    1. Downloading the data from the Berkeley PD in `scripts/helper_code/download_callsforservice.py` due to large dataset
+        # Written so that we ask for 2,000 at a time, but the server may return only 1,000
+        BATCH_SIZE = 2000
+        
+        MAX_RETRIES = 5
+        
+        
+        def get_batch(offset):
+            params = {
+                "where": "1=1",
+                "outFields": "*",
+                "returnGeometry": "false",
+                "resultOffset": offset,
+                "resultRecordCount": BATCH_SIZE,
+                "f": "json",
+            }
+        
+            for attempt in range(1, MAX_RETRIES + 1):
+                try:
+                    response = requests.get(
+                        SERVICE_URL,
+                        params=params,
+                        timeout=60,
+                    )
+                    response.raise_for_status()
+        
+                    data = response.json()
+        
+                    if "error" in data:
+                        raise RuntimeError(data["error"])
+        
+                    return data.get("features", [])
+        
+                except Exception as e:
+                    print(
+                        f"Request failed (attempt {attempt}/{MAX_RETRIES}): {e}"
+                    )
+        
+                    if attempt == MAX_RETRIES:
+                        raise
+        
+                    time.sleep(2 ** (attempt - 1))
+        
+        
+        def main():
+            os.makedirs(os.path.dirname(OUTPUT_FILE), exist_ok=True)
+        
+            print(f"Querying: {SERVICE_URL}")
+            print(f"Downloading to: {OUTPUT_FILE}")
+            print()
+        
+            offset = 0
+            total_downloaded = 0
+            first_batch = True
+        
+            print("Testing first request...")
+        
+            with open(OUTPUT_FILE, "w", newline="", encoding="utf-8") as csvfile:
+                writer = None
+        
+                while True:
+                    features = get_batch(offset)
+        
+                    if not features:
+                        print()
+                        print("No more records returned.")
+                        break
+        
+                    print(
+                        f"Received {len(features)} records "
+                        f"starting at offset {offset}."
+                    )
+        
+                    rows = [feature["attributes"] for feature in features]
+        
+                    if writer is None:
+                        fieldnames = list(rows[0].keys())
+                        writer = csv.DictWriter(
+                            csvfile,
+                            fieldnames=fieldnames,
+                            extrasaction="ignore",
+                        )
+                        writer.writeheader()
+        
+                    writer.writerows(rows)
+                    csvfile.flush()
+        
+                    total_downloaded += len(rows)
+                    offset += len(rows)
+        
+                    print(f"Total downloaded: {total_downloaded}")
+        
+                    # The server may cap responses at 1,000 records.
+                    # We continue until it returns zero records.
+
+
+    2. Troubleshooting script for assumption plot 1 (located in `tests/test_assumption_plot_1.py`)
+        def test_plot_residuals_vs_fitted_returns_figure():
+            """Test that the function returns a matplotlib Figure."""
+        
+            x = np.arange(1, 11)
+            y = np.array([2, 4, 5, 7, 8, 10, 11, 13, 14, 16])
+        
+            X = sm.add_constant(x)
+            model = sm.OLS(y, X).fit()
+        
+            fig = plot_residuals_vs_fitted(model)
+        
+            assert fig is not None
+            assert len(fig.axes) == 1
+        
+        
+        def test_plot_residuals_vs_fitted_saves_file(tmp_path):
+            """Test that the function can save the plot to a file."""
+        
+            x = np.arange(1, 11)
+            y = np.array([2, 4, 5, 7, 8, 10, 11, 13, 14, 16])
+        
+            X = sm.add_constant(x)
+            model = sm.OLS(y, X).fit()
+        
+            output_file = tmp_path / "residuals_vs_fitted.png"
+        
+            plot_residuals_vs_fitted(
+                model,
+                output_file=output_file
+            )
+        
+            assert output_file.exists()
+
+    3. General use for making sure everything step in the instructions has been completed
+        Input: Verify that this repo has every element listed in the instructions https://github.com/UCB-stat159-f26/final-project-2-team-4
+        Output: Table with what could be improved, including adding assumptions for all statistical analyses and checking if Make and binder all function properly.
