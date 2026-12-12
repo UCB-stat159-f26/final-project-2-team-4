@@ -80,6 +80,22 @@ Tests for these functions are in `tests/test_arrest_charges.py` and `tests/test_
 
     PYTHONPATH=scripts python -m pytest tests/
 
+### Assumption functions (`scripts/assumption_plots/`)
+
+Functions used in `priority-progress_EDA.py` for the analyses in `priority-progress_analysis.ipynb` to plot assumption graphs based off of OLS models created.
+
+
+- `plot_residuals_vs_fitted(model, output_file=None)`: from `assumption_plot_1.py`; creates a diagnostic plot using the model's fitted values and standardized residuals. A LOWESS smoothing line is added to help identify patterns in the residuals, and a horizontal reference line at zero is included
+- `plot_normal_qq(model, output_file=None)`: from `assumption_plot_2.py`; creates a Normal Q-Q plot using the model's standardized residuals and compares them with theoretical normal quantiles. A reference line is added to help assess whether the residuals approximately follow a normal distribution
+- `plot_scale_location(model, output_file=None)`: from `assumption_plot_3.py`; creates a Scale-Location plot using the square root of the absolute standardized residuals against the model's fitted values. A LOWESS smoothing curve is included to help identify patterns in the spread of the residuals and assess whether the constant-variance assumption is reasonable
+- `plot_residuals_vs_leverage(model, output_file=None)`: from `assumption_plot_4.py`; creates a diagnostic plot of standardized residuals against leverage values. The points are represented using Cook's distance to help identify observations that may have unusually high leverage or influence on the fitted regression model
+
+All plots from the functions can optionally be saved to a specified output file and the generated Matplotlib figure is returned.
+
+Tests for these functions are in `tests/assumption_plot_1.py`, `tests/assumption_plot_2.py`, `tests/assumption_plot_3.py`, and `tests/assumption_plot_4.py`. All tests can be run from the repository root with `make test`, or directly with:
+
+    PYTHONPATH=scripts python -m pytest tests/
+
 ## Reproducibility
 
 ### Environment
