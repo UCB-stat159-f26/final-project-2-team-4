@@ -213,4 +213,8 @@ The `outputs/` directory includes all figures, tables, and other statistical res
 
 ### Myst Website
 
-NEED TO DO
+The project's analyses are available to view at the following MyST website:
+
+[https://ucb-stat159-f26.github.io/final-project-2-team-4/](https://ucb-stat159-f26.github.io/final-project-2-team-4/)
+
+The project was configured in `myst.yml`, including the page order and the MyST theme. GitHub Pages were set up to use GitHub Actions.
