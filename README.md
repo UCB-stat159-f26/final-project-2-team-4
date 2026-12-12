@@ -117,6 +117,29 @@ Tests for these functions are in `tests/assumption_plot_1.py`, `tests/assumption
 
     PYTHONPATH=scripts python -m pytest tests/
 
+### Row Percentages
+
+Functions used to convert a DataFrame containing nonnegative numerical counts and returns it as DataFrame of row-wise percentages. The original row and column labels are preserved.
+
+Example usage includes the following:
+
+    from analysis_utils.percentages import row_percentages
+
+    counts = pd.DataFrame({
+        "Category A": [20, 30],
+        "Category B": [30, 10],
+        "Category C": [50, 60]})
+
+    percentages = row_percentages(counts)
+
+    print(percentages)
+
+Testing for this function is located in the `tests/` directory as `test_percentages.py`. The test can be run from the repository root with `make test`, or directly with:
+
+    PYTHONPATH=scripts python -m pytest tests/
+
+
+
 ## Reproducibility
 
 ### Environment
