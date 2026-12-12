@@ -20,7 +20,7 @@
 - Functions and tests: created and tested reusable analysis and data-processing scripts including regression diagnostic scripts for the assumptions of linearity located in `scripts/assumption_plots/`, with corresponding tests in the `tests/` directory
 - `environment.yml`: created and configured the Conda environment with the Python dependencies required to run the project's analyses and tests
 - Binder + badge: set up Binder configuration and added a Binder launch badge to the `README.md` so the project can be run interactively without requiring a local installation
-- Website: contributed to the MyST site with the rest of the team
+- Website: contributed to deploying the MyST site 
 - `README.md`: added documentation describing project workflow, project structure, reproducibility, and project background
 
 
@@ -44,3 +44,17 @@ Also, I used issues to point to where I still had work to do and where my team m
 
 
 ### Talia Nguyen
+
+As a Statistics major that hasn't really done a lot of data science work like this class before, I found it interesting in the final project that I had more difficulties with the repository than with the actual analyses. Updating data from this kind of source was something I had to learn in this class (mainly in Project 2).
+
+I quite enjoyed doing the statistical analyses once the data was uploaded, and in creating the new functions to replace the ones I would've used in R (the assumption plots for OLS modeling), it was cool to see how the function in R was potentially build. I didn't have too many difficulties in cleaning the data, considering the questions I was answering.
+
+From the analyses:
+
+- In `priority-progress` and `officer-call-type`, it was interesting how I had to figure out what the columns meant, and the original questions that I had asked weren't what I initially thought I was going to answer. For example, with `priority-progress`, I thought I was going to be answering of if there was a correlation between the priority of the event being called about and the progress of the call's event, rather than the latter being whether the event was in progress or not. I was still curious about the results, but it was not what I had initially intended.
+- For `officer-call-type`, there were so many different call types, and it didn't feel proper for me to group them together, as that is a biased point of view.
+- I found it interesting for `arrest-severity` that one's race x level of force vs year were not correlated. I feel that nowadays, so many events are so charged and I feel like there could be harmful interpretations of these statistics in politics.
+
+In terms of other aspects of the project, learning how to create a binder link and badge was pretty cool to see, especially with how it takes you to the working repository. Additionally, creating the MyST website took a bit of trouble shooting, especially to have a working public link. However, it was very cool to see how this program takes notebooks and compiles them into a website.
+
+Thanks for a great semester!
