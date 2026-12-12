@@ -24,7 +24,7 @@ project:
         - file: scripts/multiple-arrests_analysis.ipynb
         - file: scripts/race-profiling_analysis.ipynb
         - file: scripts/arrest-severity_analysis.ipynb
-        - file: scripts/multiple-arrests_analysis.ipynb
+        - file: scripts/priority-progress_analysis.ipynb
         - file: scripts/officer-call-type_analysis.ipynb
 
     - file: contributions.md
